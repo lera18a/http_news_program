@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:http_news_program/news.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ListViewPage extends StatelessWidget {
   final List<News> newsList;
@@ -37,7 +38,9 @@ class OnePageNews extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: TextButton(
-        onPressed: () {},
+        onPressed: () async {
+          if (news.url != null) await launchUrl(Uri.parse(news.url!));
+        },
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
